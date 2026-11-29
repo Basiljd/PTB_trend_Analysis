@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-11-29T11:01:36.786960Z",
+  "_captured_run_id": "r_06bb33f2a8ce49f0a641a80d17a1b4e8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2019 has 6 observations and 2 variables.",
+    "NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1982 has 6 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
