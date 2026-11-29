@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ptb_trend_by_race",
+  "source_file": "Ncube_PTB_Study_SAS_program.sas",
+  "source_blob_sha": "25bb50b24253191ff06a6869e0332419a327f348",
+  "source_commit": "3c258fcbd20c6ca24f31ea584a059d35fb8fb7f9",
+  "notes": "Source steps #9-#15 (race recode macro, 2011-2019 MRACEGROUP recode, vertical SET merge, PTB flag, PROC SQL aggregation, racefmt, aggregated_2) on mock yearly files; the trend SGPLOT calls are not part of this bundle. Yearly input files replaced by generated rows in autoexec.sas; the script text is a verbatim copy of the source lines."
+}

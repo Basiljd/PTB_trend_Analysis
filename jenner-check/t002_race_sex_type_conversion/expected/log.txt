@@ -1,0 +1,436 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Stand-in for the author's yearly birth files: character race code (and sex code from 2012 on), same column names. */
+5          libname on '.';
+NOTE: Library ON assigned path=..
+6
+7          %macro mock_year(yr, racechar, sexchar);
+8            data on.Ncube_Birth_StudyVars_&yr;
+9              length year 8;
+10             %if &racechar %then %do; length S_MRACE_6986 $1; %end;
+11             %if &sexchar %then %do; length B_INFANT_SEX $1; %end;
+12             year = &yr;
+13             do k = 1 to 6;
+14               %if &racechar %then %do; S_MRACE_6986 = put(mod(k, 4) + 1, 1.); %end;
+15               %if &sexchar %then %do; B_INFANT_SEX = scan('M F U 9 M F', k, ' '); %end;
+16               output;
+17             end;
+18             drop k;
+19           run;
+20         %mend;
+21
+22         %macro mock_all;
+23           %let ry = 1982 1988 1989 1990 1992 1993 1998 2001 2004 2005 2006 2007 2008 2009 2010;
+24           %do i = 1 %to 15; %mock_year(%scan(&ry, &i), 1, 0); %end;
+25           %do y = 2012 %to 2019; %mock_year(&y, 0, 1); %end;
+26         %mend;
+27         %mock_all;
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1982
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1982 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1988
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1988 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1989
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1989 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1990
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1990 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1992
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1992 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1993
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1993 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1998
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1998 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2001
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2001 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2004
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2004 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2005
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2005 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2006
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2006 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2007
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2007 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2008
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2008 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2009
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2009 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2010
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2010 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2012
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2012 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2013
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2013 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2014
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2014 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2015
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2015 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2016
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2016 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2017
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2017 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2018
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2018 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2019
+
+
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2019 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28
+29         /* #7 Convert S_MRACE_6986 to numeric.*/
+30
+31         %macro transform_dataset(dsname);
+32
+33             data &dsname;
+34                 set &dsname;
+35                 /* Create a new numeric variable from the character variable */
+36                 S_MRACE_6986_num = input(S_MRACE_6986, 1.);
+37                 /* Drop the original character variable */
+38                 drop S_MRACE_6986;
+39                 /* Rename the new numeric variable back to the original variable name */
+40                 rename S_MRACE_6986_num = S_MRACE_6986;
+41             run;
+42
+43         %mend;
+44
+45         %transform_dataset(on.Ncube_Birth_StudyVars_1982);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1982
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1982.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1982 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         %transform_dataset(on.Ncube_Birth_StudyVars_1988);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1988
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1988.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1988 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47         %transform_dataset(on.Ncube_Birth_StudyVars_1989);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1989
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1989.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1989 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+48         %transform_dataset(on.Ncube_Birth_StudyVars_1990);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1990
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1990.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1990 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+49         %transform_dataset(on.Ncube_Birth_StudyVars_1992);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1992
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1992.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1992 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50         %transform_dataset(on.Ncube_Birth_StudyVars_1993);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1993
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1993.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1993 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         %transform_dataset(on.Ncube_Birth_StudyVars_1998);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_1998
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_1998.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_1998 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52         %transform_dataset(on.Ncube_Birth_StudyVars_2001);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2001
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2001.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2001 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53         %transform_dataset(on.Ncube_Birth_StudyVars_2004);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2004
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2004.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2004 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54         %transform_dataset(on.Ncube_Birth_StudyVars_2005);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2005
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2005.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2005 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55         %transform_dataset(on.Ncube_Birth_StudyVars_2006);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2006
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2006.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2006 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+56         %transform_dataset(on.Ncube_Birth_StudyVars_2007);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2007
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2007.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2007 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57         %transform_dataset(on.Ncube_Birth_StudyVars_2008);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2008
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2008.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2008 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58         %transform_dataset(on.Ncube_Birth_StudyVars_2009);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2009
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2009.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2009 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+59         %transform_dataset(on.Ncube_Birth_StudyVars_2010);
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2010
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2010.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2010 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+60
+61         /* #8  convert B_INFANT_SEX to numeric.*/
+62
+63         %macro transform_variables_two;
+64           %let datasets = 	Ncube_Birth_StudyVars_2012
+65         					Ncube_Birth_StudyVars_2013
+66         					Ncube_Birth_StudyVars_2014
+67         					Ncube_Birth_StudyVars_2015
+68         					Ncube_Birth_StudyVars_2016
+69         					Ncube_Birth_StudyVars_2017
+70         					Ncube_Birth_StudyVars_2018
+71         					Ncube_Birth_StudyVars_2019;
+72
+73           %do i = 1 %to %sysfunc(countw(&datasets));
+74             %let ds = %scan(&datasets, &i);
+75
+76             DATA on.&ds;
+77                 SET on.&ds;
+78                 IF B_INFANT_SEX = 'M' THEN B_INFANT_SEX_num = 1;
+79                 ELSE IF B_INFANT_SEX = 'F' THEN B_INFANT_SEX_num = 2;
+80                 ELSE IF B_INFANT_SEX = 'U' THEN B_INFANT_SEX_num = 3;
+81                 ELSE IF B_INFANT_SEX = '9' THEN B_INFANT_SEX_num = 9;
+82                 ELSE B_INFANT_SEX_num = .; /* Handle other cases as needed */
+83
+84                 DROP B_INFANT_SEX;
+85                 RENAME B_INFANT_SEX_num = B_INFANT_SEX;
+86             RUN;
+87           %end;
+88         %mend;
+89         %transform_variables_two;
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2012
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2012.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2012 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2013
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2013.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2013 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2014
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2014.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2014 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2015
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2015.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2015 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2016
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2016.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2016 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2017
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2017.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2017 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2018
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2018.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2018 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA ON.NCUBE_BIRTH_STUDYVARS_2019
+
+
+NOTE: There were 6 observations read from the data set ON.NCUBE_BIRTH_STUDYVARS_2019.
+NOTE: The data set ON.NCUBE_BIRTH_STUDYVARS_2019 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

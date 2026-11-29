@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-11-29T11:01:35.270239Z",
+  "_captured_run_id": "r_f19e5bae1e8c4a139fd52d850553909c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ON.C_MERGED has 352 observations and 3 variables.",
+    "NOTE: The data set WORK.AGGREGATED_2 has 51 observations and 5 variables.",
+    "NOTE: FORMAT racefmt defined (5 ranges)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
